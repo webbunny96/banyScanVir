@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    
+    <!-- Theme CSS (якщо використовується тема) -->
+    {% if site.theme %}
+    <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+    {% endif %}
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="site-header">
+            <div class="header-content">
+                <h1 class="site-title">
+                    <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+                </h1>
+                <p class="site-description">{{ site.description }}</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{{ '/' | relative_url }}">Головна</a></li>
+                <li><a href="{{ '/getting-started.html' | relative_url }}">Швидкий старт</a></li>
+                <li><a href="{{ '/configuration.html' | relative_url }}">Конфігурація</a></li>
+                <li><a href="{{ '/api.html' | relative_url }}">API</a></li>
+                <li><a href="{{ '/development.html' | relative_url }}">Розробка</a></li>
+                <li><a href="{{ '/contributing.html' | relative_url }}">Внесок</a></li>
+                <li><a href="{{ '/faq.html' | relative_url }}">FAQ</a></li>
+                <li><a href="{{ '/license.html' | relative_url }}">Ліцензія</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {{ content }}
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p>&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. Всі права захищені.</p>
+                <p>
+                    <a href="{{ '/license.html' | relative_url }}">Ліцензія</a> |
+                    <a href="https://github.com/yourusername/BanyScanVir">GitHub</a> |
+                    <a href="https://github.com/yourusername/BanyScanVir/issues">Підтримка</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+

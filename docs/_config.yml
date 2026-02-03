@@ -1,0 +1,67 @@
+# GitHub Pages Configuration для BanyScanVir
+theme: jekyll-theme-minimal
+
+# Plugins (для GitHub Pages)
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
+  footnote_backlink: true
+
+# Base URL (змініть на ваш репозиторій)
+# Якщо репозиторій називається BanyScanVir, залиште як є
+# Якщо інша назва, змініть baseurl на назву вашого репозиторію
+baseurl: "/BanyScanVir"
+url: "https://yourusername.github.io"
+
+# Site settings
+title: "BanyScanVir Documentation"
+description: "Forensic-сканер для виявлення прихованих криптомайнерів у Windows"
+author: "BanyScanVir Team"
+lang: uk
+encoding: utf-8
+
+# Navigation
+navigation:
+  - title: Головна
+    url: /
+  - title: Швидкий старт
+    url: /getting-started.html
+  - title: Конфігурація
+    url: /configuration.html
+  - title: API
+    url: /api.html
+  - title: Розробка
+    url: /development.html
+  - title: Внесок
+    url: /contributing.html
+  - title: FAQ
+    url: /faq.html
+  - title: Ліцензія
+    url: /license.html
+
+# Exclude files
+exclude:
+  - README.md
+  - GITHUB_PAGES_SETUP.md
+  - PUBLISH.md
+  - NAVIGATION.md
+  - SUMMARY.md
+  - venv/
+  - __pycache__/
+  - .git/
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
+
+# Include files
+include:
+  - _layouts
+  - assets

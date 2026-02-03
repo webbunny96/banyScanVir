@@ -1,0 +1,46 @@
+# GitHub Pages Configuration
+title: BanyScanVir Documentation
+description: Forensic-сканер для виявлення прихованих криптомайнерів у Windows
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Navigation
+navigation:
+  - title: Головна
+    url: /
+  - title: Швидкий старт
+    url: /getting-started.html
+  - title: Конфігурація
+    url: /configuration.html
+  - title: API
+    url: /api.html
+  - title: Розробка
+    url: /development.html
+  - title: Внесок
+    url: /contributing.html
+  - title: FAQ
+    url: /faq.html
+  - title: Ліцензія
+    url: /license.html
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# Exclude files
+exclude:
+  - README.md
+  - venv/
+  - __pycache__/
+  - *.pyc
+  - .git/
+  - .gitignore
+
+# Base URL (змініть на ваш репозиторій)
+baseurl: "/BanyScanVir"
+url: "https://webbunny96.github.io"
+

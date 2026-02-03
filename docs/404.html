@@ -1,0 +1,55 @@
+---
+layout: default
+title: 404 - Сторінку не знайдено
+permalink: /404.html
+---
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Сторінку не знайдено - {{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-content">
+                <h1 class="site-title">
+                    <a href="{{ '/' | relative_url }}">BanyScanVir</a>
+                </h1>
+                <p class="site-description">Forensic-сканер для виявлення прихованих криптомайнерів у Windows</p>
+            </div>
+        </header>
+
+        <main class="main-content" style="text-align: center; padding: 4rem 0;">
+            <h1>404</h1>
+            <h2>Сторінку не знайдено</h2>
+            <p>Вибачте, але сторінка, яку ви шукаєте, не існує.</p>
+            
+            <div style="margin: 2rem 0;">
+                <a href="{{ '/' | relative_url }}" class="btn btn-primary">Повернутися на головну</a>
+            </div>
+
+            <div class="alert alert-info" style="max-width: 600px; margin: 2rem auto;">
+                <strong>Корисні посилання:</strong>
+                <ul style="text-align: left; margin-top: 10px;">
+                    <li><a href="{{ '/getting-started.html' | relative_url }}">Швидкий старт</a></li>
+                    <li><a href="{{ '/configuration.html' | relative_url }}">Конфігурація</a></li>
+                    <li><a href="{{ '/api.html' | relative_url }}">API Документація</a></li>
+                    <li><a href="{{ '/faq.html' | relative_url }}">FAQ</a></li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 BanyScanVir. Всі права захищені.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+

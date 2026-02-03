@@ -1,0 +1,179 @@
+---
+layout: default
+title: BanyScanVir - Документація
+permalink: /
+---
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} - {{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-content">
+                <h1 class="site-title">
+                    <a href="{{ '/' | relative_url }}">BanyScanVir</a>
+                </h1>
+                <p class="site-description">Forensic-сканер для виявлення прихованих криптомайнерів у Windows</p>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{{ '/' | relative_url }}" class="active">Головна</a></li>
+                <li><a href="{{ '/getting-started.html' | relative_url }}">Швидкий старт</a></li>
+                <li><a href="{{ '/configuration.html' | relative_url }}">Конфігурація</a></li>
+                <li><a href="{{ '/api.html' | relative_url }}">API</a></li>
+                <li><a href="{{ '/development.html' | relative_url }}">Розробка</a></li>
+                <li><a href="{{ '/contributing.html' | relative_url }}">Внесок</a></li>
+                <li><a href="{{ '/faq.html' | relative_url }}">FAQ</a></li>
+                <li><a href="{{ '/license.html' | relative_url }}">Ліцензія</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="alert alert-info">
+                <strong>Про проєкт:</strong> BanyScanVir - це професійний інструмент безпеки (Blue Team / DFIR), який виконує глибокий forensic-аналіз системи для виявлення активних та сплячих майнерів. Програма працює як lightweight EDR, а не як простий сигнатурний сканер.
+            </div>
+
+            <h2>🎯 Для кого цей проєкт?</h2>
+            <p>BanyScanVir призначений для:</p>
+            <ul>
+                <li><strong>Security Engineers</strong> (Blue Team) - автоматичне виявлення майнерів у корпоративних мережах</li>
+                <li><strong>DFIR спеціалістів</strong> - forensic-аналіз інфікованих систем</li>
+                <li><strong>SOC аналітиків</strong> - швидке сканування підозрілих систем</li>
+                <li><strong>Системних адміністраторів</strong> - моніторинг та захист інфраструктури</li>
+            </ul>
+
+            <h2>🔍 Які проблеми вирішує?</h2>
+            <ul>
+                <li>✅ Виявлення <strong>активних майнерів</strong> у реальному часі</li>
+                <li>✅ Пошук <strong>сплячих майнерів</strong> (файли, автозапуск)</li>
+                <li>✅ Мінімізація <strong>false positives</strong> через розумну кореляцію</li>
+                <li>✅ <strong>Forensic-аналіз</strong> з entropy, підписів, хешів</li>
+                <li>✅ Інтеграція з <strong>VirusTotal</strong> для enrichment</li>
+                <li>✅ Структуровані <strong>JSON звіти</strong> для автоматизації</li>
+            </ul>
+
+            <h2>🏗️ Архітектура</h2>
+            <p>BanyScanVir використовує модульну архітектуру з чітким розділенням відповідальності:</p>
+            
+            <pre><code>┌─────────────────────────────────────────────────────────┐
+│                    AutoDelMiner                          │
+│                  (Головний модуль)                       │
+└─────────────────────────────────────────────────────────┘
+                          │
+        ┌─────────────────┼─────────────────┐
+        │                 │                 │
+┌───────▼────────┐ ┌──────▼──────┐ ┌───────▼─────────┐
+│ Process Scanner│ │File Scanner  │ │Network Scanner  │
+│                │ │              │ │                 │
+│ • CPU/GPU      │ │ • Entropy    │ │ • Підозрілі     │
+│ • Підписи      │ │ • Heuristics │ │   порти         │
+│ • Маскування   │ │ • Хеші       │ │ • Зовнішні IP   │
+└────────────────┘ └─────────────┘ └─────────────────┘</code></pre>
+
+            <h2>🚀 Швидкий старт</h2>
+            <pre><code># 1. Встановлення залежностей
+pip install -r requirements.txt
+
+# 2. Налаштування VirusTotal (опціонально)
+set VT_API_KEY=your_api_key_here
+
+# 3. Запуск сканування
+python main.py --json report.json</code></pre>
+
+            <h2>📚 Документація</h2>
+            <ul>
+                <li><a href="{{ '/getting-started.html' | relative_url }}">Швидкий старт</a> - Встановлення та перший запуск</li>
+                <li><a href="{{ '/configuration.html' | relative_url }}">Конфігурація</a> - Детальні налаштування</li>
+                <li><a href="{{ '/api.html' | relative_url }}">API Документація</a> - Команди та параметри</li>
+                <li><a href="{{ '/development.html' | relative_url }}">Розробка</a> - Архітектура та розширення</li>
+                <li><a href="{{ '/contributing.html' | relative_url }}">Внесок у проєкт</a> - Як допомогти проєкту</li>
+                <li><a href="{{ '/faq.html' | relative_url }}">FAQ</a> - Часті питання</li>
+                <li><a href="{{ '/license.html' | relative_url }}">Ліцензія</a> - Ліцензійна інформація</li>
+            </ul>
+
+            <h2>🔑 Ключові особливості</h2>
+            
+            <h3>Мінімізація False Positives</h3>
+            <ul>
+                <li>Розумна система whitelist (Microsoft, NVIDIA, AMD)</li>
+                <li>Кореляція множинних ознак</li>
+                <li>Crypto-бібліотеки не вважаються майнерами без поведінкових ознак</li>
+            </ul>
+
+            <h3>Forensic-підхід</h3>
+            <ul>
+                <li>Аналіз entropy для виявлення packer</li>
+                <li>Перевірка цифрових підписів</li>
+                <li>SHA256/MD5 хеші для порівняння</li>
+                <li>Перевірка Prefetch для визначення виконання</li>
+            </ul>
+
+            <h3>Система Scoring</h3>
+            <ul>
+                <li>Confidence (0-100) на основі кількості ознак</li>
+                <li>Severity: LOW / MEDIUM / HIGH / CRITICAL</li>
+                <li>Кореляція знахідок для підвищення ризику</li>
+            </ul>
+
+            <h3>VirusTotal Інтеграція</h3>
+            <ul>
+                <li>Enrichment через VT Public API</li>
+                <li>Локальне кешування (7 днів)</li>
+                <li>Rate limiting (4 запити/хв)</li>
+                <li>Розумна перевірка (тільки підозрілі файли)</li>
+            </ul>
+
+            <h2>📊 Приклад виводу</h2>
+            <pre><code>======================================================================
+ПІДСУМКОВА СТАТИСТИКА
+======================================================================
+
+Всього знайдено загроз: 3
+
+За серйозністю:
+  CRITICAL: 1
+  HIGH: 1
+  MEDIUM: 1
+
+За типом:
+  process: 1
+  file: 1
+  network: 1
+
+⚠️  КРИТИЧНІ ЗАГРОЗИ (1):
+  1. [process] 1234
+     Confidence: 85% | Причин: 4
+     VT: 12 malicious, 3 suspicious
+     Причини: Підозріле ім'я процесу, Високе використання CPU, ...</code></pre>
+
+            <div class="alert alert-warning">
+                <strong>Увага:</strong> Для повної функціональності запускайте програму з правами адміністратора!
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 BanyScanVir. Всі права захищені.</p>
+                <p>
+                    <a href="{{ '/license.html' | relative_url }}">Ліцензія</a> |
+                    <a href="https://github.com/yourusername/BanyScanVir">GitHub</a> |
+                    <a href="https://github.com/yourusername/BanyScanVir/issues">Підтримка</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
+
